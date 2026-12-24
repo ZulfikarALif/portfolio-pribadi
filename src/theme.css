@@ -553,10 +553,9 @@ main.app > .loader2[role="status"].loader2-exit {
 .loader2-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end; 
   gap: 16px;
 }
-
 .loader2-brand {
   font-family: Anton, Impact, sans-serif;
   font-size: 26px;
@@ -717,5 +716,11 @@ main.app > .loader2[role="status"].loader2-exit {
     transform: none;
     transition: opacity .25s ease;
     opacity: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero2 .navbar {
+    display: none;
   }
 }

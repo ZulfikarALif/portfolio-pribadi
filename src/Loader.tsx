@@ -104,9 +104,6 @@ export default function Loader({ onDone, duration = 2200 }: LoaderProps) {
 
       <div className="loader2-content">
         <div className="loader2-top">
-          <span className="loader2-brand">
-            Alip<span>.</span>
-          </span>
           <span className="loader2-status">
             <span className="loader2-star" aria-hidden="true">
               ✳

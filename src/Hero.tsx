@@ -2,7 +2,6 @@ export default function Hero() {
   return (
     <section className="hero2" id="home">
       <nav className="navbar">
-        <h2>Alip.</h2>
         <div className="nav-links">
           <a href="#profile">Profil</a>
           <a href="#skills">Keahlian</a>
