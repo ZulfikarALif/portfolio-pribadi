@@ -783,7 +783,7 @@ img { display: block; max-width: 100%; }
 /* ============ LATAR ANIMASI (garis tegas, tanpa gradasi) ============ */
 .app { position: relative; isolation: isolate; }
 
-.app > :not(.bottom-nav):not(.loader) { position: relative; z-index: 1; }
+.app > :not(.bottom-nav):not(.loader):not(.loader2) { position: relative; z-index: 1; }
 /* Lapisan 1: kisi garis tipis yang bergeser pelan dan tanpa putus */
 .app::before {
   content: "";
