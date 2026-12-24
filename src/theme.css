@@ -724,3 +724,25 @@ main.app > .loader2[role="status"].loader2-exit {
     display: none;
   }
 }
+
+/* ============ PERBAIKAN HERO: MODE DESKTOP DI LAYAR VERTIKAL ============ */
+@media (min-width: 901px) and (orientation: portrait) {
+  .hero2 {
+    min-height: auto;
+  }
+
+  .app .hero2-word {
+    margin-top: 20px;
+  }
+
+  .hero2-stage {
+    flex: 0 0 auto;
+    margin-top: 16px;
+  }
+
+  .app .hero2-side,
+  .hero2-end {
+    align-self: center;
+    padding-bottom: 24px;
+  }
+}
