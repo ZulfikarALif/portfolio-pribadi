@@ -3,6 +3,7 @@ import Loader from "./Loader";
 import "./App.css";
 import "./theme.css";
 import Hero from "./Hero";
+import SectionWipe from "./SectionWipe";
 
 const skills = [
   [
@@ -103,10 +104,12 @@ const Tags = ({
 
 function App() {
   const [ready, setReady] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <main className={`app${ready ? " ready" : ""}`}>
       <Loader onDone={() => setReady(true)} />
+      <SectionWipe />
       <Hero />
 
       <section className="profile" id="profile">
@@ -350,47 +353,88 @@ function App() {
         </div>
       </footer>
 
-      <nav className="bottom-nav" aria-label="Navigasi utama">
-        {[
-          [
-            "#profile",
-            "Profil",
-            "M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M5.5 20a6.5 6.5 0 0 1 13 0",
-          ],
-          [
-            "#skills",
-            "Keahlian",
-            "M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z",
-          ],
-          [
-            "#projects",
-            "Proyek",
-            "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
-          ],
-          [
-            "#certificates",
-            "Sertifikat",
-            "M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10M9 13l-1 7 4-2 4 2-1-7",
-          ],
-          [
-            "#contact",
-            "Kontak",
-            "M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3 8l9 6 9-6",
-          ],
-        ].map(([href, label, path]) => (
-          <a
-            href={href}
-            className="bottom-nav-item"
-            key={href}
-            aria-label={label}
-            title={label}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={path} />
-            </svg>
-            <span>{label}</span>
-          </a>
-        ))}
+      <nav
+        className={`bottom-nav${menuOpen ? " is-open" : ""}`}
+        aria-label="Navigasi utama"
+      >
+        <div
+          className="mob-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+
+        <div
+          className="mob-sheet"
+          id="mobile-menu-sheet"
+          aria-hidden={!menuOpen}
+        >
+          {[
+            [
+              "#home",
+              "Beranda",
+              "M4 11l8-7 8 7M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9",
+            ],
+            [
+              "#profile",
+              "Profil",
+              "M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M5.5 20a6.5 6.5 0 0 1 13 0",
+            ],
+            [
+              "#skills",
+              "Keahlian",
+              "M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z",
+            ],
+            [
+              "#projects",
+              "Proyek",
+              "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+            ],
+            [
+              "#certificates",
+              "Sertifikat",
+              "M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10M9 13l-1 7 4-2 4 2-1-7",
+            ],
+            [
+              "#contact",
+              "Kontak",
+              "M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3 8l9 6 9-6",
+            ],
+          ].map(([href, label, path]) => (
+            <a
+              href={href}
+              className="bottom-nav-item"
+              key={href}
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={(e) => {
+                e.currentTarget.blur();
+                setMenuOpen(false);
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={path} />
+              </svg>
+              <span>{label}</span>
+            </a>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="mob-fab"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu-sheet"
+          aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {menuOpen ? (
+              <path d="M6 6l12 12M18 6L6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
+          <span>{menuOpen ? "Tutup" : "Menu"}</span>
+        </button>
       </nav>
     </main>
   );

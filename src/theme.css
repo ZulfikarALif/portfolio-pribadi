@@ -746,3 +746,484 @@ main.app > .loader2[role="status"].loader2-exit {
     padding-bottom: 24px;
   }
 }
+/* ============ TRANSISI TIRAI ANTAR-SEKSI ============ */
+.wipe-overlay {
+  --w-green: #0f5d47;
+  --w-orange: #ff5a0a;
+  --w-yellow: #e2f35a;
+  --w-cream: #fff1d6;
+  --w-bg: var(--w-green);
+  --w-fg: var(--w-yellow);
+  --w-badge-bg: var(--w-orange);
+  --w-badge-fg: #ffffff;
+
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wipe-overlay.wipe-orange {
+  --w-bg: var(--w-orange);
+  --w-fg: var(--w-cream);
+  --w-badge-bg: var(--w-green);
+  --w-badge-fg: var(--w-yellow);
+}
+
+.wipe-panels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wipe-panel {
+  height: 100%;
+  background: var(--w-bg);
+  box-shadow: -1px 0 0 var(--w-bg);
+  border-top: 10px solid var(--w-yellow);
+  transform: translate3d(0, 104%, 0);
+  transition: transform .36s cubic-bezier(.77, 0, .175, 1);
+  will-change: transform;
+}
+
+.wipe-panel + .wipe-panel {
+  border-left: 1px solid rgba(255, 241, 214, .12);
+}
+
+.wipe-overlay.is-cover .wipe-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+.wipe-overlay.is-cover .wipe-panel:nth-child(2) { transition-delay: .04s; }
+.wipe-overlay.is-cover .wipe-panel:nth-child(3) { transition-delay: .08s; }
+
+.wipe-overlay.is-reveal .wipe-panel {
+  transform: translate3d(0, -104%, 0);
+}
+
+.wipe-overlay.is-reveal .wipe-panel:nth-child(2) { transition-delay: .045s; }
+.wipe-overlay.is-reveal .wipe-panel:nth-child(3) { transition-delay: .09s; }
+
+.wipe-title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px) scale(.94);
+  transition: opacity .24s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.wipe-overlay.is-cover .wipe-title {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: .12s;
+}
+
+.wipe-overlay.is-reveal .wipe-title {
+  opacity: 0;
+  transform: translateY(-20px) scale(.96);
+  transition-delay: 0s;
+}
+
+.wipe-num {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--w-badge-bg);
+  color: var(--w-badge-fg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.wipe-title strong {
+  color: var(--w-fg);
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(54px, 14vw, 148px);
+  font-weight: 400;
+  line-height: .94;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+/* Isi seksi muncul halus tepat saat tirai terbuka */
+@keyframes sectionArrive {
+  from { opacity: .2; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-arrived > * {
+  animation: sectionArrive .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.section-arrived > *:nth-child(2) {
+  animation-delay: .08s;
+}
+
+/* ============ INDIKATOR AKTIF DI NAVBAR & RAIL HP ============ */
+.hero2 .nav-links a.is-active {
+  color: var(--yellow);
+}
+
+.hero2 .nav-links a.is-active::after {
+  transform: scaleX(1);
+  background: var(--yellow);
+}
+
+@media (max-width: 820px) {
+  /* Hindari warna hover nyangkut setelah tap di layar sentuh */
+  @media (hover: none) {
+    .bottom-nav-item:hover {
+      background: transparent;
+      color: var(--cream);
+    }
+  }
+
+  .bottom-nav-item {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    transition: transform .16s cubic-bezier(.22, 1, .36, 1), background-color .22s ease, color .22s ease;
+  }
+
+  .bottom-nav-item.is-active,
+  .bottom-nav-item:focus-visible {
+    background: var(--yellow);
+    color: var(--green);
+  }
+
+  .bottom-nav-item:active {
+    transform: scale(.86);
+    background: var(--orange);
+    color: #fff;
+  }
+}
+
+/* ============ EFEK SENTUH (:active) DI KARTU & TOMBOL ============ */
+.skill-card,
+.project-card,
+.certificate-card,
+.hero2-round,
+.contact-button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skill-card:active {
+  transform: translate(1px, 1px) scale(.985);
+  border-color: var(--yellow);
+  box-shadow: 2px 2px 0 var(--orange);
+}
+
+.project-card:active,
+.certificate-card:active {
+  transform: scale(.985);
+}
+
+.certificate-image-link:active .certificate-view {
+  opacity: 1;
+}
+
+.hero2-round:active {
+  transform: scale(.92);
+}
+
+.contact-button:active {
+  transform: scale(.96);
+}
+/* ============ NAVIGASI HP: TOMBOL MENU POJOK KANAN BAWAH ============ */
+@media (max-width: 820px) {
+  .bottom-nav {
+    top: auto;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: auto;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+
+  /* Layar redup di belakang menu (ketuk untuk tutup) */
+  .mob-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: rgba(11, 59, 46, .42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+
+  .bottom-nav.is-open .mob-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Popup daftar seksi */
+  .mob-sheet {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 196px;
+    padding: 8px;
+    border: 2px solid var(--cream);
+    border-radius: 22px;
+    background: var(--green);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .3);
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity .22s ease, transform .26s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .bottom-nav.is-open .mob-sheet {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Item di dalam popup: ikon + teks */
+  .bottom-nav .bottom-nav-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color .18s ease, color .18s ease, transform .14s ease;
+  }
+
+  .bottom-nav .bottom-nav-item span {
+    display: inline;
+  }
+
+  .bottom-nav .bottom-nav-item svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .bottom-nav .bottom-nav-item:not(.is-active):hover {
+      background: rgba(255, 241, 214, .14);
+      color: var(--cream);
+    }
+  }
+
+  .bottom-nav .bottom-nav-item.is-active,
+  .bottom-nav .bottom-nav-item:focus-visible {
+    background: var(--yellow);
+    color: var(--green);
+  }
+
+  .bottom-nav .bottom-nav-item:active {
+    transform: scale(.96);
+    background: var(--orange);
+    color: #fff;
+  }
+
+  /* Tombol pil Menu */
+  .mob-fab {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 18px;
+    border: 2px solid var(--cream);
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(11, 59, 46, .35);
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .22s ease, color .22s ease, transform .16s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .bottom-nav.is-open .mob-fab {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  .mob-fab:active {
+    transform: scale(.92);
+  }
+
+  .mob-fab svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Ruang bawah biar tidak bertabrakan dengan tombol Menu */
+  .hero2-stage {
+    padding-bottom: 56px;
+  }
+
+  .contact {
+    padding-bottom: 100px;
+  }
+}
+/* Matikan smooth scroll bawaan supaya lompatan di balik tirai benar-benar instan */
+html {
+  scroll-behavior: auto;
+}
+
+/* ============ HERO SIDE: STATUS + TEKS BERGULIR ============ */
+.app .hero2-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--cream);
+}
+
+.hero2-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.hero2-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--yellow);
+  animation: heroDotPulse 1.8s ease-in-out infinite;
+}
+
+.hero2-roll {
+  width: 100%;
+  height: 1.12em;
+  overflow: hidden;
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: .01em;
+  color: var(--yellow);
+}
+
+.hero2-roll-track {
+  display: flex;
+  flex-direction: column;
+  animation: heroRoll 7.5s cubic-bezier(.77, 0, .175, 1) infinite;
+  will-change: transform;
+}
+
+.hero2-roll-track span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 1.12em;
+  line-height: 1.12em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.app .hero2-tagline {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(255, 241, 214, .92);
+}
+
+@keyframes heroRoll {
+  0%, 24% { transform: translate3d(0, 0, 0); }
+  33%, 57% { transform: translate3d(0, -25%, 0); }
+  66%, 90% { transform: translate3d(0, -50%, 0); }
+  100% { transform: translate3d(0, -75%, 0); }
+}
+
+@keyframes heroDotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(226, 243, 90, .55); }
+  50% { box-shadow: 0 0 0 6px rgba(226, 243, 90, 0); }
+}
+
+@media (max-width: 900px) {
+  .app .hero2-side {
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero2-roll {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .hero2-roll-track span {
+    justify-content: center;
+  }
+
+  /* Ruang ekstra bawah biar tagline & tombol Lihat Proyek bebas dari tombol MENU */
+  .hero2-stage {
+    padding-bottom: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero2-roll-track,
+  .hero2-dot {
+    animation: none;
+  }
+}
