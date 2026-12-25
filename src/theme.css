@@ -553,7 +553,7 @@ main.app > .loader2[role="status"].loader2-exit {
 .loader2-top {
   display: flex;
   align-items: center;
-  justify-content: flex-end; 
+  justify-content: center;
   gap: 16px;
 }
 .loader2-brand {
@@ -570,8 +570,8 @@ main.app > .loader2[role="status"].loader2-exit {
 .loader2-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 9px;
+  padding: 7px 16px 7px 10px;
   border: 1.5px solid rgba(255, 241, 214, .26);
   border-radius: 999px;
   font-size: 12px;
@@ -705,7 +705,7 @@ main.app > .loader2[role="status"].loader2-exit {
 
 @media (max-width: 600px) {
   .loader2-brand { font-size: 22px; }
-  .loader2-status { padding: 5px 11px; font-size: 11px; }
+  .loader2-status { padding: 6px 13px 6px 9px; font-size: 11px; }
   .loader2-pill { padding: 5px 11px; font-size: 14px; }
   .loader2-name { font-size: 11px; letter-spacing: .12em; }
 }
@@ -1226,4 +1226,41 @@ html {
   .hero2-dot {
     animation: none;
   }
+}
+
+.loader2-ring {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+.loader2-ring-track {
+  fill: none;
+  stroke: rgba(255, 241, 214, .24);
+  stroke-width: 2.4;
+}
+
+.loader2-ring-fill {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p));
+  will-change: stroke-dashoffset;
+}
+
+.loader2-ring-check {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset .22s cubic-bezier(.22, 1, .36, 1);
+}
+
+.loader2[data-done="true"] .loader2-ring-check {
+  stroke-dashoffset: 0;
 }

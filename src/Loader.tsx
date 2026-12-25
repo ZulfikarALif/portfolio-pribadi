@@ -104,10 +104,27 @@ export default function Loader({ onDone, duration = 2200 }: LoaderProps) {
 
       <div className="loader2-content">
         <div className="loader2-top">
-          <span className="loader2-status">
-            <span className="loader2-star" aria-hidden="true">
-              ✳
-            </span>
+         <span className="loader2-status">
+            <svg
+              className="loader2-ring"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+            >
+              <circle className="loader2-ring-track" cx="10" cy="10" r="7.5" />
+              <circle
+                className="loader2-ring-fill"
+                cx="10"
+                cy="10"
+                r="7.5"
+                pathLength={100}
+                transform="rotate(-90 10 10)"
+              />
+              <path
+                className="loader2-ring-check"
+                d="M6.4 10.3l2.4 2.4 4.8-5"
+                pathLength={100}
+              />
+            </svg>
             {getStatus(progress)}
           </span>
         </div>
