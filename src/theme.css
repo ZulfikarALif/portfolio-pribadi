@@ -1115,6 +1115,7 @@ html {
 }
 
 /* ============ HERO SIDE: STATUS + TEKS BERGULIR ============ */
+/* ============ HERO SIDE: STATUS + ANIMASI GRAFIK PROGRES ============ */
 .app .hero2-side {
   display: flex;
   flex-direction: column;
@@ -1150,33 +1151,44 @@ html {
   animation: heroDotPulse 1.8s ease-in-out infinite;
 }
 
-.hero2-roll {
-  width: 100%;
-  height: 1.12em;
-  overflow: hidden;
-  font-family: Anton, Impact, sans-serif;
-  font-size: clamp(34px, 3.8vw, 54px);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: .01em;
-  color: var(--yellow);
-}
-
-.hero2-roll-track {
-  display: flex;
-  flex-direction: column;
-  animation: heroRoll 7.5s cubic-bezier(.77, 0, .175, 1) infinite;
-  will-change: transform;
-}
-
-.hero2-roll-track span {
+.hero2-visual {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  height: 1.12em;
-  line-height: 1.12em;
-  flex-shrink: 0;
-  white-space: nowrap;
+  width: 100%;
+  margin-block: 4px 2px;
+}
+
+.hero2-art {
+  display: block;
+  width: clamp(148px, 14vw, 186px);
+  height: auto;
+  overflow: visible;
+}
+
+.hero2-bar {
+  animation: heroBarWave 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero2-bar.b2 { animation-delay: .18s; }
+.hero2-bar.b3 { animation-delay: .36s; }
+.hero2-bar.b4 { animation-delay: .54s; }
+
+.hero2-growth-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: heroCurveDraw 3.2s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+.hero2-growth-head {
+  transform-origin: 140px 9px;
+  animation: heroHeadPop 3.2s cubic-bezier(.22, 1, .36, 1) infinite;
+}
+
+.hero2-growth-ring {
+  transform-origin: 140px 9px;
+  animation: heroRingPulse 3.2s ease-out infinite;
 }
 
 .app .hero2-tagline {
@@ -1187,16 +1199,33 @@ html {
   color: rgba(255, 241, 214, .92);
 }
 
-@keyframes heroRoll {
-  0%, 24% { transform: translate3d(0, 0, 0); }
-  33%, 57% { transform: translate3d(0, -25%, 0); }
-  66%, 90% { transform: translate3d(0, -50%, 0); }
-  100% { transform: translate3d(0, -75%, 0); }
-}
-
 @keyframes heroDotPulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(226, 243, 90, .55); }
   50% { box-shadow: 0 0 0 6px rgba(226, 243, 90, 0); }
+}
+
+@keyframes heroBarWave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes heroCurveDraw {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  10% { opacity: 1; }
+  48%, 78% { stroke-dashoffset: 0; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes heroHeadPop {
+  0%, 40% { opacity: 0; transform: scale(.6); }
+  50%, 78% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(.8); }
+}
+
+@keyframes heroRingPulse {
+  0%, 44% { opacity: 0; transform: scale(.5); }
+  52% { opacity: .95; transform: scale(1); }
+  76%, 100% { opacity: 0; transform: scale(2.6); }
 }
 
 @media (max-width: 900px) {
@@ -1207,60 +1236,35 @@ html {
     text-align: center;
   }
 
-  .hero2-roll {
-    font-size: clamp(36px, 11vw, 48px);
-  }
-
-  .hero2-roll-track span {
+  .hero2-visual {
     justify-content: center;
   }
 
-  /* Ruang ekstra bawah biar tagline & tombol Lihat Proyek bebas dari tombol MENU */
+  .hero2-art {
+    width: 158px;
+  }
+
   .hero2-stage {
-    padding-bottom: 88px;
+    padding-bottom: 104px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero2-roll-track,
-  .hero2-dot {
+  .hero2-dot,
+  .hero2-bar,
+  .hero2-growth-line,
+  .hero2-growth-head,
+  .hero2-growth-ring {
     animation: none;
   }
-}
 
-.loader2-ring {
-  flex-shrink: 0;
-  width: 17px;
-  height: 17px;
-}
+  .hero2-growth-line,
+  .hero2-growth-head {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 
-.loader2-ring-track {
-  fill: none;
-  stroke: rgba(255, 241, 214, .24);
-  stroke-width: 2.4;
-}
-
-.loader2-ring-fill {
-  fill: none;
-  stroke: var(--yellow);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--p));
-  will-change: stroke-dashoffset;
-}
-
-.loader2-ring-check {
-  fill: none;
-  stroke: var(--yellow);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  transition: stroke-dashoffset .22s cubic-bezier(.22, 1, .36, 1);
-}
-
-.loader2[data-done="true"] .loader2-ring-check {
-  stroke-dashoffset: 0;
+  .hero2-growth-ring {
+    opacity: 0;
+  }
 }
